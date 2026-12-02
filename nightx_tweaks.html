@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1b">
+<title>NightX Tweaks</title>
+<style>
+:root{--bg:#080e1b;--panel:#101b2e;--panel2:#14233b;--line:#223653;--blue:#36a9ff;--cyan:#6be0ff;--text:#edf5ff;--muted:#91a6c2;--green:#55d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#12335a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#168fff,#153c70);box-shadow:0 8px 28px #0879d955;font-size:21px}
+.pill{border:1px solid #28547c;color:#8fd7ff;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.12em}
+.hero{border:1px solid #24446a;border-radius:22px;padding:24px;background:linear-gradient(120deg,#102542dd,#0d1729 68%);position:relative;overflow:hidden}
+.hero:after{content:"NX";position:absolute;right:16px;bottom:-45px;font-size:170px;font-weight:950;color:#ffffff08;pointer-events:none}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1;margin:10px 0}.hero p{color:var(--muted);max-width:580px;margin:12px 0 0}
+.notice{margin-top:16px;padding:12px 14px;border:1px solid #6c572a;background:#342a164d;color:#f3d89a;border-radius:12px;font-size:13px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-top:18px}.nav,.card{background:linear-gradient(180deg,#111e32,#0d1728);border:1px solid var(--line);border-radius:17px}
+.nav{padding:10px;height:max-content;position:sticky;top:10px}.nav button{width:100%;text-align:left;background:transparent;color:var(--muted);border:0;padding:12px;border-radius:10px;font:inherit;cursor:pointer;margin:2px 0}.nav button.active,.nav button:hover{background:#17375b;color:white}.nav small{display:block;color:#7188a6;font-size:10px;letter-spacing:.12em;padding:12px 10px 4px}
+.content{min-width:0}.section{display:none}.section.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:2px 0 14px}.section-head h2{margin:0;font-size:23px}.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{padding:17px}.card h3{margin:0 0 4px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:12px}
+.control{margin-top:17px}.control-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:8px}.value{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}select,input[type=text]{width:100%;background:#0a1424;border:1px solid #2a4262;color:var(--text);padding:11px;border-radius:10px;font:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:1px solid #31577e;background:#142b48;color:#eaf6ff;border-radius:10px;padding:10px 14px;font-weight:750;cursor:pointer}.btn.primary{background:linear-gradient(90deg,#0879db,#1761b9);border-color:#268de7}.btn:hover{filter:brightness(1.13)}
+.keyrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.key{padding:10px;background:#0b1628;border:1px solid #243b58;border-radius:10px;color:var(--muted);font-size:12px}.key b{display:block;color:var(--text);font-size:14px}
+.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#e5b34f;box-shadow:0 0 12px #e5b34f66}
+.check{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #1d304a;color:var(--muted);font-size:13px}.check input{accent-color:var(--blue);margin-top:4px}
+footer{color:#7188a6;font-size:11px;text-align:center;margin-top:24px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.nav{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.nav small{display:none}.nav button{text-align:center;font-size:12px;padding:10px 5px}.grid{grid-template-columns:1fr}.hero{padding:20px}.hero:after{font-size:110px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">N</div><span>NIGHTX <span style="color:#62caff">TWEAKS</span></span></div>
+  <span class="pill">FORTNITE • PS5</span>
+</header>
+<section class="hero">
+  <div class="eyebrow">CONSOLE CONFIGURATION HUB</div>
+  <h1>PLAY SMARTER.<br><span style="color:#58bdff">FEEL FASTER.</span></h1>
+  <p>Dein persönliches Dashboard für Fortnite-Einstellungen, Presets und Netzwerk-Checks – optimiert für iPad und Tastatur/Maus an der PS5.</p>
+  <div class="notice">Wichtig: Diese Website kann keine geschützten PS5-Systemdateien ändern und keine Tweaks direkt auf die Konsole pushen. Übernimm unterstützte Werte in Fortnite bzw. den PS5-Einstellungen manuell.</div>
+</section>
+<div class="layout">
+  <nav class="nav" aria-label="Hauptnavigation">
+    <small>WORKSPACE</small>
+    <button class="active" data-tab="aim">⌖ &nbsp; Aim & Maus</button>
+    <button data-tab="keys">⌨ &nbsp; Keybinds</button>
+    <button data-tab="display">▣ &nbsp; Anzeige</button>
+    <button data-tab="network">⌁ &nbsp; Netzwerk</button>
+    <button data-tab="presets">▤ &nbsp; Presets</button>
+    <button data-tab="connect">◉ &nbsp; PS5 Setup</button>
+  </nav>
+  <main class="content">
+    <section class="section active" id="aim">
+      <div class="section-head"><div><h2>Aim & Maus</h2><div class="sub">Werte als Notizen für deine Ingame-Einstellungen</div></div><span class="pill">PROFILE 01</span></div>
+      <div class="grid">
+        <article class="card">
+          <h3>Mausempfindlichkeit</h3><p>Starte mit deinen aktuellen Werten und passe schrittweise an.</p>
+          <div class="control"><div class="control-top"><label for="sensX">X-Achse</label><span class="value" id="sensXv">8.0%</span></div><input id="sensX" data-setting="sensX" type="range" min="1" max="100" step=".1" value="8"></div>
+          <div class="control"><div class="control-top"><label for="sensY">Y-Achse</label><span class="value" id="sensYv">8.0%</span></div><input id="sensY" data-setting="sensY" type="range" min="1" max="100" step=".1" value="8"></div>
+          <div class="control"><div class="control-top"><label for="ads">Zielen (ADS)</label><span class="value" id="adsv">40%</span></div><input id="ads" data-setting="ads" type="range" min="1" max="100" value="40"></div>
+        </article>
+        <article class="card">
+          <h3>Weitere Mauswerte</h3><p>Nur dokumentieren – nicht automatisch auf die PS5 übertragbar.</p>
+          <div class="control"><div class="control-top"><label for="scope">Zielfernrohr-Empfindlichkeit</label><span class="value" id="scopev">40%</span></div><input id="scope" data-setting="scope" type="range" min="1" max="100" value="40"></div>
+          <div class="control"><div class="control-top"><label for="dpi">Maus-DPI (Notiz)</label><span class="value" id="dpiv">800</span></div><input id="dpi" data-setting="dpi" type="range" min="400" max="3200" step="100" value="800"></div>
+          <div class="control"><label class="sub" for="mouseNote">Maus / Notiz</label><input id="mouseNote" data-setting="mouseNote" type="text" placeholder="z. B. Gaming-Maus"></div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="keys">
+      <div class="section-head"><div><h2>Keybinds</h2><div class="sub">Deine Tastaturbelegung planen und speichern</div></div></div>
+      <div class="card">
+        <h3>Eigene Belegung</h3><p>Trage deine gewünschten Tasten ein und gleiche sie anschließend mit Fortnite ab.</p>
+        <div class="keyrow">
+          <label class="key">Wand bauen<input data-setting="wall" type="text" value="Q" aria-label="Wand bauen"></label>
+          <label class="key">Boden bauen<input data-setting="floor" type="text" value="C" aria-label="Boden bauen"></label>
+          <label class="key">Treppe bauen<input data-setting="ramp" type="text" value="E" aria-label="Treppe bauen"></label>
+          <label class="key">Dach bauen<input data-setting="roof" type="text" value="V" aria-label="Dach bauen"></label>
+          <label class="key">Bearbeiten<input data-setting="edit" type="text" value="F" aria-label="Bearbeiten"></label>
+          <label class="key">Nachladen<input data-setting="reload" type="text" value="R" aria-label="Nachladen"></label>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="display">
+      <div class="section-head"><div><h2>Anzeige & Performance</h2><div class="sub">Checkliste für unterstützte PS5-/Fortnite-Optionen</div></div></div>
+      <div class="grid">
+        <article class="card"><h3>Bildschirm</h3><p>Prüfe diese Optionen direkt an deiner Konsole.</p>
+          <div class="check"><input type="checkbox" data-setting="gameMode" id="gameMode"><label for="gameMode">TV-Monitor auf Spielemodus stellen</label></div>
+          <div class="check"><input type="checkbox" data-setting="120hz" id="hz"><label for="hz">120-Hz-Ausgabe prüfen (falls Display unterstützt)</label></div>
+          <div class="check"><input type="checkbox" data-setting="vrr" id="vrr"><label for="vrr">VRR-Unterstützung prüfen (falls Display unterstützt)</label></div>
+        </article>
+        <article class="card"><h3>Fortnite</h3><p>Die verfügbaren Optionen hängen von Spielversion und Display ab.</p>
+          <div class="control"><label class="sub" for="displayNote">Deine Display-Notiz</label><input id="displayNote" data-setting="displayNote" type="text" placeholder="z. B. 120-Hz-Monitor"></div>
+          <div class="notice">Mehr FPS oder weniger Input-Lag lassen sich nicht durch einen Website-Schalter erzwingen.</div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="network">
+      <div class="section-head"><div><h2>Netzwerk-Check</h2><div class="sub">Hilft, mögliche WLAN-Probleme einzugrenzen</div></div></div>
+      <div class="grid">
+        <article class="card"><h3>Verbindung</h3><p>Browser-Messung ist nicht identisch mit dem Fortnite-Ping deiner PS5.</p>
+          <div class="control"><label class="sub" for="connection">PS5-Verbindung</label><select id="connection" data-setting="connection"><option>LAN-Kabel</option><option>WLAN 5 GHz</option><option>WLAN 2,4 GHz</option><option>Noch nicht geprüft</option></select></div>
+          <div class="control"><label class="sub" for="routerNote">Router / Standort (Notiz)</label><input id="routerNote" data-setting="routerNote" type="text" placeholder="z. B. Router im selben Raum"></div>
+        </article>
+        <article class="card"><h3>Stabilitäts-Check</h3>
+          <div class="check"><input type="checkbox" data-setting="net1" id="net1"><label for="net1">PS5 wenn möglich per LAN verbinden</label></div>
+          <div class="check"><input type="checkbox" data-setting="net2" id="net2"><label for="net2">Große Downloads während des Spielens pausieren</label></div>
+          <div class="check"><input type="checkbox" data-setting="net3" id="net3"><label for="net3">Router und PS5 aktuell halten</label></div>
+          <div class="check"><input type="checkbox" data-setting="net4" id="net4"><label for="net4">Im Spiel den Netzwerk-Statistikbildschirm prüfen</label></div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="presets">
+      <div class="section-head"><div><h2>Presets</h2><div class="sub">Profile lokal in diesem Browser verwalten</div></div></div>
+      <div class="card">
+        <h3>Dein NightX-Profil</h3><p>Exportiere deine Werte als JSON-Datei oder lade ein zuvor exportiertes Profil wieder.</p>
+        <div class="control"><label class="sub" for="presetName">Profilname</label><input id="presetName" type="text" value="NightX - Main"></div>
+        <div class="actions"><button class="btn primary" id="exportBtn">↓ Preset exportieren</button><button class="btn" id="importBtn">↑ Preset importieren</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div>
+        <div class="notice" id="presetStatus" role="status">Deine Änderungen bleiben in diesem Browser erhalten, sofern lokaler Speicher verfügbar ist.</div>
+      </div>
+    </section>
+    <section class="section" id="connect">
+      <div class="section-head"><div><h2>PS5 Setup</h2><div class="sub">Sichere Einrichtung – ohne versteckte Systemzugriffe</div></div></div>
+      <div class="card">
+        <div class="status"><span class="dot"></span><b style="color:#f3d89a">Keine direkte PS5-Verbindung</b></div>
+        <p style="margin-top:10px">Eine normale iPad-Website kann sich nicht einfach mit der PS5 koppeln und beliebige Spiel- oder Systemdateien übertragen. Die PS5 bietet dafür keine öffentliche allgemeine Tweaker-Schnittstelle.</p>
+        <div class="check"><span>1.</span><span>Öffne Fortnite auf der PS5 und gehe in die Einstellungen.</span></div>
+        <div class="check"><span>2.</span><span>Übernimm deine gespeicherten Maus- und Tastaturwerte manuell, soweit Fortnite sie anbietet.</span></div>
+        <div class="check"><span>3.</span><span>Prüfe Anzeige- und Netzwerkoptionen direkt in den PS5-Systemeinstellungen.</span></div>
+        <div class="actions"><button class="btn primary" id="goPresets">Meine Presets öffnen</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>NightX Tweaks • Fan-made Einstellungs-Dashboard • Nicht mit Epic Games oder Sony verbunden</footer>
+</div>
+<script>
+const defaults={sensX:8,sensY:8,ads:40,scope:40,dpi:800,mouseNote:"",wall:"Q",floor:"C",ramp:"E",roof:"V",edit:"F",reload:"R",gameMode:false,"120hz":false,vrr:false,displayNote:"",connection:"LAN-Kabel",routerNote:"",net1:false,net2:false,net3:false,net4:false};
+let state={...defaults};
+const fields=[...document.querySelectorAll("[data-setting]")];
+function load(){try{const saved=JSON.parse(localStorage.getItem("nightx-profile")||"{}");state={...defaults,...saved}}catch(e){}}
+function paint(){fields.forEach(el=>{const v=state[el.dataset.setting];if(el.type==="checkbox")el.checked=!!v;else if(v!==undefined)el.value=v;});document.querySelectorAll('input[type="range"][data-setting]').forEach(el=>{const out=document.getElementById(el.id+"v");if(out)out.textContent=el.id==="dpi"?state[el.dataset.setting]:`${state[el.dataset.setting]}%`;});}
+function save(){try{localStorage.setItem("nightx-profile",JSON.stringify(state));}catch(e){}}
+fields.forEach(el=>el.addEventListener("input",()=>{state[el.dataset.setting]=el.type==="checkbox"?el.checked:el.type==="range"?Number(el.value):el.value;const out=document.getElementById(el.id+"v");if(out)out.textContent=el.id==="dpi"?el.value:el.value+"%";save();}));
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===btn.dataset.tab));}));
+function status(msg){document.getElementById("presetStatus").textContent=msg;}
+document.getElementById("exportBtn").addEventListener("click",()=>{const data={app:"NightX Tweaks",version:1,name:document.getElementById("presetName").value||"NightX Preset",created:new Date().toISOString(),settings:state};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="nightx-preset.json";a.click();URL.revokeObjectURL(url);status("Preset exportiert. Die JSON-Datei ist eine Einstellungs-Notiz und keine direkt installierbare PS5-Datei.");});
+document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const incoming=d.settings||d;state={...defaults,...incoming};paint();save();status("Preset geladen. Überprüfe die Werte und übernimm sie manuell in Fortnite.");}catch(err){status("Datei konnte nicht gelesen werden. Bitte ein NightX-JSON-Preset auswählen.");}e.target.value="";});
+document.getElementById("goPresets").addEventListener("click",()=>document.querySelector('[data-tab="presets"]').click());
+load();paint();
+</script>
+</body>
+</html>
